@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"os"
+	"strings"
 )
 
 type CellJob struct {
@@ -74,13 +75,11 @@ func calculate(current bool, neighbors int) bool {
 
 func main() {
 	scanner := bufio.NewScanner(os.Stdin)
-	writer := bufio.NewWriter(os.Stdout)
-	defer writer.Flush()
 
 	for scanner.Scan() {
 		line := scanner.Text()
 
-		if len(line) == 0 {
+		if len(strings.TrimSpace(line)) == 0 {
 			continue
 		}
 
@@ -120,7 +119,6 @@ func main() {
 			continue
 		}
 
-		fmt.Fprintln(writer, string(data))
-		writer.Flush()
+		fmt.Println(string(data))
 	}
 }
