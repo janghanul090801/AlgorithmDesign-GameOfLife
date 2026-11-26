@@ -1,5 +1,5 @@
 use serde::{Deserialize, Serialize};
-use std::io::{self, BufRead, Write};
+use std::io::{self, BufRead};
 
 #[derive(Debug, Deserialize)]
 struct CellJob {
@@ -73,7 +73,6 @@ fn calculate(current: bool, neighbors: usize) -> bool {
 
 fn main() {
     let stdin = io::stdin();
-    let mut stdout = io::BufWriter::new(io::stdout());
 
     for line in stdin.lock().lines() {
         let line = match line {
@@ -115,7 +114,6 @@ fn main() {
         let json = serde_json::to_string(&result)
             .unwrap();
 
-        writeln!(stdout, "{json}").unwrap();
-        stdout.flush().unwrap();
+        println!("{json}")
     }
 }

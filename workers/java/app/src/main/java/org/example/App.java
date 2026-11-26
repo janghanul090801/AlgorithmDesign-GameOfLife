@@ -41,7 +41,6 @@ public class App {
 
     public static void main(String[] args) throws IOException {
         BufferedReader reader = new BufferedReader(new InputStreamReader(System.in));
-        BufferedWriter writer = new BufferedWriter(new OutputStreamWriter(System.out));
         ObjectMapper mapper = new ObjectMapper();
         App app = new App();
         String line;
@@ -65,9 +64,7 @@ public class App {
             CellResult result = new CellResult("result", cellJob.getId(), cellJob.getGeneration(), cellJob.getX(), cellJob.getY(), alive);
             String jsonResult = mapper.writeValueAsString(result);
 
-            writer.write(jsonResult);
-            writer.newLine();
-            writer.flush();
+            System.out.println(jsonResult);
         }
     }
 }
