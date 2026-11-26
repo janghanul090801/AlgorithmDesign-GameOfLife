@@ -1,8 +1,6 @@
 from _typeshed import IdentityFunction
 import json
 import sys
-import io
-
 
 for input in sys.stdin:
     job = json.loads(input)
@@ -49,11 +47,11 @@ for input in sys.stdin:
                 if CELLS[pos_y][pos_x]:
                     near_count += 1
 
-    if near_count == 2 and CELLS[X, Y]:
+    if near_count == 2 and CELLS[X, Y]:  # 생존
         isAlive = True
-    elif near_count == 3:
+    elif near_count == 3:  # 생존 / 탄생
         isAlive = True
-    else:
+    else:  # 사망
         isAlive = False
 
     result = {
