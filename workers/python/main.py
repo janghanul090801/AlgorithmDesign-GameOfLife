@@ -36,17 +36,25 @@ for input in sys.stdin:
     X = job["x"]
     Y = job["y"]
     BOARD = job["board"]
+    WIDTH = job["width"]
+    HEIGHT = job["height"]
     CELLS = BOARD["cells"]
 
     near_count = 0
-
     for pos_x in range(X - 1, X + 2):
         for pos_y in range(Y - 1, Y + 2):
-            try:
-                if CELLS[pos_x, pos_y] == True:
+            if pos_x == X and pos_y == Y:
+                continue
+            if 0 <= pos_x < WIDTH and 0 <= pos_y < HEIGHT:
+                if CELLS[pos_y][pos_x]:
                     near_count += 1
-            except:
-                pass
+
+    if near_count == 2 and CELLS[X, Y]:
+        isAlive = True
+    elif near_count == 3:
+        isAlive = True
+    else:
+        isAlive = False
 
     result = {
         "type": TYPE,
