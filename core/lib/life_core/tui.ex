@@ -64,7 +64,7 @@ defmodule LifeCore.TUI do
         width: Keyword.get(opts, :width) || default_width(),
         height: Keyword.get(opts, :height) || default_height(),
         pattern: Keyword.get(opts, :pattern, :glider),
-        delay: Keyword.get(opts, :delay, 120),
+        delay: Keyword.get(opts, :delay, 0),
         refresh: Keyword.get(opts, :refresh, @refresh_interval),
         generations: Keyword.get(opts, :generations, 0)
       }

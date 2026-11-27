@@ -1,4 +1,3 @@
-from _typeshed import IdentityFunction
 import json
 import sys
 
@@ -27,15 +26,15 @@ for input in sys.stdin:
     """
 
     TYPE = job["type"]
-    ID = job["ID"]
+    ID = job["id"]
     GENERATION = job["generation"]
     CURRENT = job["current"]
 
     X = job["x"]
     Y = job["y"]
     BOARD = job["board"]
-    WIDTH = job["width"]
-    HEIGHT = job["height"]
+    WIDTH = BOARD["width"]
+    HEIGHT = BOARD["height"]
     CELLS = BOARD["cells"]
 
     near_count = 0
@@ -47,7 +46,7 @@ for input in sys.stdin:
                 if CELLS[pos_y][pos_x]:
                     near_count += 1
 
-    if near_count == 2 and CELLS[X, Y]:  # 생존
+    if near_count == 2 and CURRENT:  # 생존
         isAlive = True
     elif near_count == 3:  # 생존 / 탄생
         isAlive = True
@@ -55,7 +54,7 @@ for input in sys.stdin:
         isAlive = False
 
     result = {
-        "type": TYPE,
+        "type": "result",
         "job_id": ID,
         "generation": GENERATION,
         "x": X,
@@ -63,4 +62,4 @@ for input in sys.stdin:
         "alive": isAlive,
     }
 
-    print(result, flush=True)
+    print(json.dumps(result), flush=True)

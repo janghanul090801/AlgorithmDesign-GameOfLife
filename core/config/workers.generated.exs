@@ -15,6 +15,12 @@ config :life_core,
       cd: "../workers/java"
     },
     %{
+      id: "python",
+      language: :python,
+      command: ["python", "./main.py"],
+      cd: "../workers/python"
+    },
+    %{
       id: "ruby",
       language: :ruby,
       command: ["ruby", "./main.rb"],
