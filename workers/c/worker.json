@@ -1,0 +1,4 @@
+{
+    "build":["gcc","main.c","cJSON.c","-o","main.exe"],
+    "command":["./main.exe"]
+}
