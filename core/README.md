@@ -16,7 +16,7 @@ Options:
 | --- | --- | --- |
 | `--pattern` | `glider`, `blinker`, `pulsar`, `r_pentomino`, `random`, `empty` | `glider` |
 | `--width` / `--height` | board size | terminal size |
-| `--delay` | milliseconds between generations | `120` |
+| `--delay` | milliseconds between generations | `0` |
 | `--refresh` | render interval in milliseconds | `100` |
 | `--generations` | stop after N generations (`0` = forever) | `0` |
 
