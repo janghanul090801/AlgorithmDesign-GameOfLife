@@ -3,6 +3,12 @@ import Config
 config :life_core,
   workers: [
     %{
+      id: "c",
+      language: :c,
+      command: ["./main.exe"],
+      cd: "../workers/c"
+    },
+    %{
       id: "go",
       language: :go,
       command: ["./go.exe"],
