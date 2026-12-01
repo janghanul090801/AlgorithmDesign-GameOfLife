@@ -43,5 +43,11 @@ config :life_core,
       language: :rust,
       command: ["./target/release/life-rust-worker.exe"],
       cd: "../workers/rust"
+    },
+    %{
+      id: "umm",
+      language: :umm,
+      command: ["python", "run.py"],
+      cd: "../workers/umm"
     }
   ]
