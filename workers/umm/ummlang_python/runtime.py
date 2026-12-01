@@ -18,18 +18,25 @@ class Umjunsik:
     def toNumber(self, code):
         # 배열 연산 추가
         if "[" in code:
-            # code = 어어어어[어어, 어어어].,.,
-            # pos = 어어, 어어어].,.,
-            # x = 어어
-            # y =  어어어].,.,
-            array, pos = code.split("[")
+            # code = 어어어어[어어.,.,][어어어.,.,].,.,
+            # pos = [어어.,.,][어어어.,.,].,.,
+            # y = [어어,.,.
+            # x =  어어어,.,.],.,.
+            
+            array = code[:code.find('[')]
             array = self.data[array.count("어") - 1]
-            x, y = pos.split(",")
-            x = x.count("어") - 1
-            y, tail = y.split("]")
-            y = y.count("어") - 1
+            
+            pos = code[code.find('['):]
+            y, x = pos.split("][")
+            
+            y = y[1:]
+            y = self.toNumber(y)
+            
+            x, tail = x.split("]")
+            x = self.toNumber(x)
             tail = tail.count(".") - tail.count(",")
-            return array[self.data[x], self.data[y]] + tail
+            
+            return array[y][x] + tail
 
         # 수정 끝!
         tokens = code.split(" ")
@@ -64,7 +71,7 @@ class Umjunsik:
             return "DEF"
 
     def compileLine(self, code):
-        if code == "":
+        if code == "" or code[0] == "#":
             return None
         TYPE = self.type(code)
 
@@ -89,7 +96,7 @@ class Umjunsik:
                 job = json.loads(input())
             except EOFError:
                 # 먼가 안전하게 끝낼 방법을 찾아야댐
-                return -1
+                sys.exit(0)
             self.output_data["type"] = job["type"]
             self.output_data["job_id"] = job["id"]
             self.output_data["generation"] = job["generation"]
@@ -115,7 +122,7 @@ class Umjunsik:
         elif TYPE == "MOVE":
             return self.toNumber(code.replace("준", ""))
 
-    def compile(self, code, check=True, errors=100000):
+    def compile(self, code, check=True):
         jun = False
         recode = ""
         spliter = "\n" if "\n" in code else "~"
@@ -144,11 +151,6 @@ class Umjunsik:
                 jun = True
 
             index += 1
-            error += 1
-            if error == errors:
-                raise RecursionError(
-                    str(errorline + 1) + "번째 줄에서 무한 루프가 감지되었습니다."
-                )
 
     def compilePath(self, path):
         with open(path) as file:

@@ -10,7 +10,7 @@ try:
     interpreter = Umjunsik()
     interpreter.compile(code)
 except Exception as e:
-    pass
+    raise
 finally:
     if f is not None:
         f.close()
