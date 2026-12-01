@@ -21,6 +21,12 @@ config :life_core,
       cd: "../workers/java"
     },
     %{
+      id: "nodejs",
+      language: :nodejs,
+      command: ["node", "index.js"],
+      cd: "../workers/nodejs"
+    },
+    %{
       id: "python",
       language: :python,
       command: ["python", "./main.py"],
